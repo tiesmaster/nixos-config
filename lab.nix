@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
   networking.hostName = "nixos-lab";
   time.timeZone = "Europe/Amsterdam";
 
