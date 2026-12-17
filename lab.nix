@@ -37,4 +37,8 @@
   environment.systemPackages = with pkgs; [ vim git ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # /etc/nixos -> the working copy, so plain `nixos-rebuild` finds flake.nix.
+  # `L+` replaces whatever is in the way (e.g. an empty /etc/nixos dir after install).
+  systemd.tmpfiles.rules = [ "L+ /etc/nixos - - - - /home/ties/src/nixos-config" ];
 }
