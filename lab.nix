@@ -5,6 +5,8 @@
   networking.hostName = "nixos-lab";
   time.timeZone = "Europe/Amsterdam";
 
+  users.users.root.hashedPassword = "!";
+
   users.users.ties = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
