@@ -12,7 +12,7 @@
       ../../modules/disko-single-disk.nix
     ];
 
-  networking.hostName = "nixos-lab";
+  networking.hostName = "nixos-proxmox";
 
   # Proxmox VM: virtio disk + QEMU guest agent
   disko.devices.disk.main.device = "/dev/vda";

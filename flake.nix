@@ -22,7 +22,7 @@
     in
     {
       nixosConfigurations = {
-        nixos-lab = mkHost "nixos-lab";
+        nixos-proxmox = mkHost "nixos-proxmox";
         nixos-azure = mkHost "nixos-azure";
       };
     };
