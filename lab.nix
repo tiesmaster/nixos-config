@@ -34,7 +34,7 @@
     keyMode = "vi";
   };
 
-  environment.systemPackages = with pkgs; [ vim git ];
+  environment.systemPackages = with pkgs; [ vim git chezmoi starship ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
