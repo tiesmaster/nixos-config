@@ -34,7 +34,16 @@
     keyMode = "vi";
   };
 
-  environment.systemPackages = with pkgs; [ vim git chezmoi starship ];
+  environment.systemPackages = with pkgs; [
+    vim
+    git
+    # dotfiles (chezmoi) and the tools its .bashrc.d snippets use
+    chezmoi
+    starship
+    zoxide
+    tere
+    kubectl
+  ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
