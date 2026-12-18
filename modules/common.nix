@@ -1,8 +1,9 @@
+# Shared by every host: users, SSH, sudo, packages, dotfiles bootstrap.
+# Host-specific bits (hostname, hardware, disk device) live in hosts/<name>/.
 { pkgs, ... }:
 {
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  networking.hostName = "nixos-lab";
   time.timeZone = "Europe/Amsterdam";
 
   users.users.root.hashedPassword = "!";
@@ -25,8 +26,6 @@
       PermitRootLogin = "no";
     };
   };
-
-  services.qemuGuest.enable = true;
 
   programs.tmux = {
     enable = true;

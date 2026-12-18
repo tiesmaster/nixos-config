@@ -8,8 +8,15 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./lab.nix
+      ../../modules/common.nix
+      ../../modules/disko-single-disk.nix
     ];
+
+  networking.hostName = "nixos-lab";
+
+  # Proxmox VM: virtio disk + QEMU guest agent
+  disko.devices.disk.main.device = "/dev/vda";
+  services.qemuGuest.enable = true;
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;

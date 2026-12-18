@@ -1,12 +1,12 @@
-# Disk layout for nixos-lab, applied by disko at install time.
-# disko partitions/formats/mounts from this file AND generates the matching
-# `fileSystems` entries, so hardware-configuration.nix no longer declares any.
+# Single-disk layout (GPT: 512M ESP + ext4 root), applied by disko at install
+# time. disko partitions/formats/mounts from this file AND generates the
+# matching `fileSystems` entries, so no host declares `fileSystems` itself.
 #
-# WARNING: `disko --mode destroy,format,mount` wipes `device` without asking.
+# Each host sets the disk itself:  disko.devices.disk.main.device = "/dev/…";
+# WARNING: disko's destroy/format modes wipe that device without asking.
 {
   disko.devices.disk.main = {
     type = "disk";
-    device = "/dev/vda";
     content = {
       type = "gpt";
       partitions = {
